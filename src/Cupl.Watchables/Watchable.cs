@@ -33,6 +33,24 @@ namespace Cupl.Watchables
 			return new UnwrappedWatchable<T>(watchable);
 		}
 
+		public static IWatchable<T?> UnwrapDefaultable<T>(this IWatchable<IWatchable<T?>?> watchable)
+			where T : class
+		{
+			return new UnwrappedDefaultableWatchable<T>(watchable);
+		}
+
+		public static IWatchable<T?> UnwrapNullable<T>(this IWatchable<IWatchable<T>?> watchable)
+			where T : struct
+		{
+			return new UnwrappedNullableWatchable<T>(watchable);
+		}
+
+		public static IWatchable<T?> UnwrapNullable<T>(this IWatchable<IWatchable<T?>?> watchable)
+			where T : struct
+		{
+			return new UnwrappedDefaultableWatchable<T?>(watchable);
+		}
+
 		public static IWatchableEnumerable<T> WatchMany<T>(this IEnumerable<IWatchable<T>> watchables)
 		{
 			if (watchables is IWatchableEnumerable<IWatchable<T>> watchableEnumerable)
