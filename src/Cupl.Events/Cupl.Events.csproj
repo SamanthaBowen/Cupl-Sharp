@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.1</TargetFrameworks>
+    <Nullable>enable</Nullable>
+
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <Description>Cupl.Event is a Cupl library providing event types.</Description>
+    <Authors>Samantha Bowen</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <!-- .NET Standard 2.1 Package-Provided -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.1'">
+    <PackageReference Include="System.Collections.Immutable" Version="11.0.1" />
+  </ItemGroup>
+
+</Project>
