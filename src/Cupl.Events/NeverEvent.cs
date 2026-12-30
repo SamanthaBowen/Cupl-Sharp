@@ -2,14 +2,16 @@ using System;
 
 namespace Cupl.Events
 {
-	public struct NeverEvent<T> : IEvent<T>
-		where T : Delegate
+	public struct NeverEvent<TDelegate> : IEvent<TDelegate>
+		where TDelegate : Delegate
 	{
-		public void Add(T handler)
+		public static NeverEvent<TDelegate> Instance => new NeverEvent<TDelegate>();
+
+		public readonly void AddHandler(TDelegate handler)
 		{
 		}
 
-		public void Remove(T handler)
+		public readonly void RemoveHandler(TDelegate handler)
 		{
 		}
 	}

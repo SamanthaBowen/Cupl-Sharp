@@ -16,20 +16,20 @@ namespace Cupl.Events
 
 		private void OnInvoked() => invoked?.Invoke(function());
 
-		public void Add(Action<U> handler)
+		public void AddHandler(Action<U> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<U> handler)
+		public void RemoveHandler(Action<U> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -47,20 +47,20 @@ namespace Cupl.Events
 
 		private void OnInvoked(T arg) => invoked?.Invoke(function(arg));
 
-		public void Add(Action<U> handler)
+		public void AddHandler(Action<U> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<U> handler)
+		public void RemoveHandler(Action<U> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -78,20 +78,20 @@ namespace Cupl.Events
 
 		private void OnInvoked(T1 arg1, T2 arg2) => invoked?.Invoke(function(arg1, arg2));
 
-		public void Add(Action<U> handler)
+		public void AddHandler(Action<U> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<U> handler)
+		public void RemoveHandler(Action<U> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -109,20 +109,20 @@ namespace Cupl.Events
 
 		private void OnInvoked(T1 arg1, T2 arg2, T3 arg3) => invoked?.Invoke(function(arg1, arg2, arg3));
 
-		public void Add(Action<U> handler)
+		public void AddHandler(Action<U> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<U> handler)
+		public void RemoveHandler(Action<U> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -141,20 +141,20 @@ namespace Cupl.Events
 		private void OnInvoked(T1 arg1, T2 arg2, T3 arg3, T4 arg4) =>
 			invoked?.Invoke(function(arg1, arg2, arg3, arg4));
 
-		public void Add(Action<U> handler)
+		public void AddHandler(Action<U> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<U> handler)
+		public void RemoveHandler(Action<U> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -173,20 +173,20 @@ namespace Cupl.Events
 		private void OnInvoked(T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5) =>
 			invoked?.Invoke(function(arg1, arg2, arg3, arg4, arg5));
 
-		public void Add(Action<U> handler)
+		public void AddHandler(Action<U> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<U> handler)
+		public void RemoveHandler(Action<U> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -209,20 +209,20 @@ namespace Cupl.Events
 		private void OnInvoked(T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5, T6 arg6) =>
 			invoked?.Invoke(function(arg1, arg2, arg3, arg4, arg5, arg6));
 
-		public void Add(Action<U> handler)
+		public void AddHandler(Action<U> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<U> handler)
+		public void RemoveHandler(Action<U> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -245,20 +245,20 @@ namespace Cupl.Events
 		private void OnInvoked(T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5, T6 arg6, T7 arg7) =>
 			invoked?.Invoke(function(arg1, arg2, arg3, arg4, arg5, arg6, arg7));
 
-		public void Add(Action<U> handler)
+		public void AddHandler(Action<U> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<U> handler)
+		public void RemoveHandler(Action<U> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 }

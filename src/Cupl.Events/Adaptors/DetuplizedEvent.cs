@@ -14,20 +14,20 @@ namespace Cupl.Events
 
 		private void OnInvoked((T1, T2) tuple) => invoked?.Invoke(tuple.Item1, tuple.Item2);
 
-		public void Add(Action<T1, T2> handler)
+		public void AddHandler(Action<T1, T2> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<T1, T2> handler)
+		public void RemoveHandler(Action<T1, T2> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -43,20 +43,20 @@ namespace Cupl.Events
 
 		private void OnInvoked((T1, T2, T3) tuple) => invoked?.Invoke(tuple.Item1, tuple.Item2, tuple.Item3);
 
-		public void Add(Action<T1, T2, T3> handler)
+		public void AddHandler(Action<T1, T2, T3> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<T1, T2, T3> handler)
+		public void RemoveHandler(Action<T1, T2, T3> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -73,20 +73,20 @@ namespace Cupl.Events
 		private void OnInvoked((T1, T2, T3, T4) tuple) =>
 			invoked?.Invoke(tuple.Item1, tuple.Item2, tuple.Item3, tuple.Item4);
 
-		public void Add(Action<T1, T2, T3, T4> handler)
+		public void AddHandler(Action<T1, T2, T3, T4> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<T1, T2, T3, T4> handler)
+		public void RemoveHandler(Action<T1, T2, T3, T4> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -103,20 +103,20 @@ namespace Cupl.Events
 		private void OnInvoked((T1, T2, T3, T4, T5) tuple) =>
 			invoked?.Invoke(tuple.Item1, tuple.Item2, tuple.Item3, tuple.Item4, tuple.Item5);
 
-		public void Add(Action<T1, T2, T3, T4, T5> handler)
+		public void AddHandler(Action<T1, T2, T3, T4, T5> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<T1, T2, T3, T4, T5> handler)
+		public void RemoveHandler(Action<T1, T2, T3, T4, T5> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -134,20 +134,20 @@ namespace Cupl.Events
 		private void OnInvoked((T1, T2, T3, T4, T5, T6) tuple) =>
 			invoked?.Invoke(tuple.Item1, tuple.Item2, tuple.Item3, tuple.Item4, tuple.Item5, tuple.Item6);
 
-		public void Add(Action<T1, T2, T3, T4, T5, T6> handler)
+		public void AddHandler(Action<T1, T2, T3, T4, T5, T6> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<T1, T2, T3, T4, T5, T6> handler)
+		public void RemoveHandler(Action<T1, T2, T3, T4, T5, T6> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 
@@ -165,20 +165,20 @@ namespace Cupl.Events
 		private void OnInvoked((T1, T2, T3, T4, T5, T6, T7) tuple) =>
 			invoked?.Invoke(tuple.Item1, tuple.Item2, tuple.Item3, tuple.Item4, tuple.Item5, tuple.Item6, tuple.Item7);
 
-		public void Add(Action<T1, T2, T3, T4, T5, T6, T7> handler)
+		public void AddHandler(Action<T1, T2, T3, T4, T5, T6, T7> handler)
 		{
 			if (invoked == null)
-				source.Add(OnInvoked);
+				source.AddHandler(OnInvoked);
 
 			invoked += handler;
 		}
 
-		public void Remove(Action<T1, T2, T3, T4, T5, T6, T7> handler)
+		public void RemoveHandler(Action<T1, T2, T3, T4, T5, T6, T7> handler)
 		{
 			invoked -= handler;
 
 			if (invoked == null)
-				source.Remove(OnInvoked);
+				source.RemoveHandler(OnInvoked);
 		}
 	}
 }

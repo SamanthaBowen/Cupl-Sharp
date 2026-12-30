@@ -3,13 +3,13 @@ using System.Reflection;
 
 namespace Cupl.Events
 {
-	public struct Event<T> : IEvent<T>
-		where T : Delegate
+	public struct Event<TDelegate> : IEvent<TDelegate>
+		where TDelegate : Delegate
 	{
-		private Action<T> addHandler;
-		private Action<T> removeHandler;
+		private readonly Action<TDelegate> addHandler;
+		private readonly Action<TDelegate> removeHandler;
 
-		public Event(Action<T> addHandler, Action<T> removeHandler)
+		public Event(Action<TDelegate> addHandler, Action<TDelegate> removeHandler)
 		{
 			this.addHandler = addHandler;
 			this.removeHandler = removeHandler;
@@ -21,11 +21,11 @@ namespace Cupl.Events
 				throw new ArgumentException("Event without target must have static Add and Remove methods.");
 
 			#if (NETSTANDARD && !NETSTANDARD2_1) || (NET && NET5_0_OR_GREATER) || (!NETSTANDARD && !NET)
-			addHandler = eventInfo.AddMethod.CreateDelegate<Action<T>>();
-			removeHandler = eventInfo.RemoveMethod.CreateDelegate<Action<T>>();
+			addHandler = eventInfo.AddMethod.CreateDelegate<Action<TDelegate>>();
+			removeHandler = eventInfo.RemoveMethod.CreateDelegate<Action<TDelegate>>();
 			#else
-			addHandler = (Action<T>)eventInfo.AddMethod.CreateDelegate(typeof(Action<T>));
-			removeHandler = (Action<T>)eventInfo.RemoveMethod.CreateDelegate(typeof(Action<T>));
+			addHandler = (Action<TDelegate>)eventInfo.AddMethod.CreateDelegate(typeof(Action<TDelegate>));
+			removeHandler = (Action<TDelegate>)eventInfo.RemoveMethod.CreateDelegate(typeof(Action<TDelegate>));
 			#endif
 		}
 
@@ -35,20 +35,20 @@ namespace Cupl.Events
 				throw new ArgumentException("Event must have Add and Remove methods.");
 
 			#if (NETSTANDARD && !NETSTANDARD2_1) || (NET && NET5_0_OR_GREATER) || (!NETSTANDARD && !NET)
-			addHandler = eventInfo.AddMethod.CreateDelegate<Action<T>>(target);
-			removeHandler = eventInfo.RemoveMethod.CreateDelegate<Action<T>>(target);
+			addHandler = eventInfo.AddMethod.CreateDelegate<Action<TDelegate>>(target);
+			removeHandler = eventInfo.RemoveMethod.CreateDelegate<Action<TDelegate>>(target);
 			#else
-			addHandler = (Action<T>)eventInfo.AddMethod.CreateDelegate(typeof(Action<T>), target);
-			removeHandler = (Action<T>)eventInfo.RemoveMethod.CreateDelegate(typeof(Action<T>), target);
+			addHandler = (Action<TDelegate>)eventInfo.AddMethod.CreateDelegate(typeof(Action<TDelegate>), target);
+			removeHandler = (Action<TDelegate>)eventInfo.RemoveMethod.CreateDelegate(typeof(Action<TDelegate>), target);
 			#endif
 		}
 
-		public readonly void Add(T handler)
+		public readonly void AddHandler(TDelegate handler)
 		{
 			addHandler(handler);
 		}
 
-		public readonly void Remove(T handler)
+		public readonly void RemoveHandler(TDelegate handler)
 		{
 			removeHandler(handler);
 		}

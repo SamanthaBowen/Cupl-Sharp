@@ -2,10 +2,10 @@
 
 namespace Cupl.Events
 {
-	public interface IEvent<in T>
-		where T : Delegate
+	public interface IEvent<in TDelegate>
+		where TDelegate : Delegate
 	{
-		public void Add(T handler);
-		public void Remove(T handler);
+		public void AddHandler(TDelegate handler);
+		public void RemoveHandler(TDelegate handler);
 	}
 }
